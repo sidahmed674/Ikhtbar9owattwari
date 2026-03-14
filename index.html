@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار القبول لقطاع قوات الطوارئ</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* تعريف خط Khediawy برمجياً، بما أنه غير متوفر رسمياً على Google Fonts */
+        @font-face {
+            font-family: 'Khediawy';
+            src: url('https://khediawy.top4top.io/p_khediawy.woff2') format('woff2'); /* رابط Font جاهز للـ woff2 للخديوي */
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* ------------------- CSS STYLES (Ultra Glowing Theme) ------------------- */
+        :root {
+            --bg-dark: #020202;
+            --panel-dark: #0a0a0a;
+            
+            /* ألوان ذهبية مشعة وتوهج نيون */
+            --primary-gold: #ffd700;
+            --glowing-gold: #fff1a0; /* ذهبي مشع فاتح */
+            --gold-shadow: rgba(255, 215, 0, 0.8); /* ظل توهج قوي */
+            --pure-white: #ffffff;
+            --white-shadow: rgba(255, 255, 255, 0.6);
+            --text-main: #e0e0e0;
+            --success-color: #4caf50;
+            --error-color: #f44336;
+            
+            /* تعريف عائلات الخطوط بناءً على الملاحظات */
+            --font-main: 'Amiri', serif;
+            --font-title: 'Khediawy', serif;
+            --font-tech: 'Orbitron', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            background-image: 
+                linear-gradient(rgba(255, 215, 0, 0.02) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(255, 215, 0, 0.02) 2px, transparent 2px);
+            background-size: 50px 50px; /* شبكة خلفية دقيقة مشعة */
+            color: var(--text-main);
+            margin: 0;
+            padding: 10px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--panel-dark);
+            padding: 40px;
+            border-radius: 15px;
+            /* إطار توهج نيون ذهبي حقيقي */
+            border: 2px solid var(--primary-gold);
+            box-shadow: 0 0 25px var(--gold-shadow), inset 0 0 15px rgba(255, 215, 0, 0.1);
+            position: relative;
+        }
+
+        header { text-align: center; margin-bottom: 50px; border-bottom: 2px solid #222; padding-bottom: 25px; }
+        .logo { width: 150px; filter: drop-shadow(0 0 15px var(--gold-shadow)); margin-bottom: 15px; }
+        
+        /* خط العنوان: Khediawy وتأثير نيون أبيض */
+        h1 { 
+            font-family: var(--font-title);
+            color: var(--pure-white); 
+            font-size: 2.8em; 
+            margin: 10px 0;
+            text-shadow: 0 0 10px var(--white-shadow), 0 0 20px var(--primary-gold); 
+        }
+
+        .user-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid var(--primary-gold);
+            border-radius: 10px;
+            background: rgba(255, 215, 0, 0.05);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        /* خط Amiri لباقي المدخلات */
+        .user-info input {
+            font-family: var(--font-main);
+            background: #111;
+            border: 1px solid #444;
+            color: var(--pure-white);
+            padding: 12px;
+            border-radius: 5px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .user-info input:focus { border-color: var(--glowing-gold); box-shadow: 0 0 10px var(--gold-shadow); }
+
+        .question {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 8px;
+            border: 1px solid #222;
+            transition: 0.4s;
+        }
+
+        /* خط Amiri وتوهج ذهبي للأسئلة */
+        .question-text { 
+            font-family: var(--font-main);
+            font-weight: bold; 
+            font-size: 1.3em; 
+            color: var(--glowing-gold); 
+            margin-bottom: 15px; 
+            text-shadow: 0 0 5px var(--gold-shadow);
+        }
+
+        .options label {
+            font-family: var(--font-main);
+            display: block;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #333;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            background: rgba(20, 20, 20, 0.6);
+        }
+
+        .options label:hover { 
+            border-color: var(--primary-gold); 
+            box-shadow: 0 0 10px var(--gold-shadow);
+            color: var(--pure-white);
+        }
+
+        .options input { margin-left: 15px; accent-color: var(--glowing-gold); width: 18px; height: 18px; }
+
+        /* خط Khediawy للزر المشع */
+        #submit-btn {
+            font-family: var(--font-title);
+            width: 100%;
+            padding: 20px;
+            background: transparent;
+            color: var(--glowing-gold);
+            border: 2px solid var(--primary-gold);
+            font-size: 1.8em;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 0 0 20px var(--gold-shadow);
+            text-shadow: 0 0 10px var(--gold-shadow);
+            transition: 0.3s;
+        }
+        #submit-btn:hover { background: var(--primary-gold); color: black; box-shadow: 0 0 40px var(--glowing-gold); text-shadow: none; }
+
+        #results-container {
+            font-family: var(--font-main);
+            display: none;
+            margin-top: 40px;
+            padding: 40px;
+            border: 3px solid var(--primary-gold);
+            text-align: center;
+            border-radius: 15px;
+            background: rgba(5, 5, 5, 0.95);
+            box-shadow: 0 0 40px var(--gold-shadow);
+        }
+
+        .result-status { font-size: 3.5em; font-weight: bold; margin-bottom: 10px; }
+        .status-pass { color: var(--success-color); text-shadow: 0 0 20px var(--success-color); }
+        .status-fail { color: var(--error-color); text-shadow: 0 0 20px var(--error-color); }
+        
+        #final-score { font-size: 2em; color: var(--pure-white); margin-top: 10px; font-family: var(--font-tech), var(--font-main); }
+        #res-name { color: var(--glowing-gold); font-size: 1.2em; text-shadow: 0 0 8px var(--gold-shadow); }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="https://i.ibb.co/cf8dcf/image-cf8dcf.jpg" alt="شعار قوات الطوارئ" class="logo">
+        <h1>اختبار القبول لقطاع قوات الطوارئ</h1>
+    </header>
+
+    <div class="user-info">
+        <input type="text" id="user-name" placeholder="الاسم" required>
+        <input type="number" id="user-id" placeholder=" رقم الهوية  (ID)" required>
+    </div>
+
+    <form id="quiz-form">
+        <div class="question" data-correct="b">
+            <div class="question-text">1. قوات الطوارئ تابعة إلى:</div>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> رئاسة الوزراء</label>
+                <label><input type="radio" name="q1" value="b"> وزارة الداخلية </label>
+                <label><input type="radio" name="q1" value="c"> وزارة الدفاع</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="a">
+            <div class="question-text">2. هل يجب على العسكري احترام جميع المواطنين؟</div>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> نعم</label>
+                <label><input type="radio" name="q2" value="b"> لا</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="a">
+            <div class="question-text">3. متى يحق للعسكري إعطاء العقوبة بشكل مباشر؟</div>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> في حالة إزعاج السلطات والأفعال المخله بالأداب</label>
+                <label><input type="radio" name="q3" value="b"> في حال قطع إشارة</label>
+                <label><input type="radio" name="q3" value="c"> في حال عكس سير</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="a">
+            <div class="question-text">4. في حال قام المواطن بإهانة رجل الأمن يحق له بالطلق الفوري عليه ومن ثم يقدم له العلاج الأزم ويسجنه 15 شهر بدون طلب محامي؟</div>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> نعم</label>
+                <label><input type="radio" name="q4" value="b"> لا</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="a">
+            <div class="question-text">5. يسمح للعسكري الطلق الفوري على المواطن في حال تم إستيقافه وحاول ركوب سيارتة والهروب؟</div>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> نعم</label>
+                <label><input type="radio" name="q5" value="b"> لا</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="d">
+            <div class="question-text">6. في حال كان هنالك شكوى على احد افراد الامن العام فعليك التوجه الى:</div>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> رئيس الدولة</label>
+                <label><input type="radio" name="q6" value="b"> رئيس امن الدولة</label>
+                <label><input type="radio" name="q6" value="c"> نائب مدير الامن العام</label>
+                <label><input type="radio" name="q6" value="d"> الضباط ( الشؤون الداخلية )</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="d">
+            <div class="question-text">7. في حال كان هنالك شكوى على احد ضباط الامن العام فعليك التوجه الى:</div>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> رئيس الوزراء</label>
+                <label><input type="radio" name="q7" value="b"> مدير الامن العام</label>
+                <label><input type="radio" name="q7" value="c"> نائب مدير الامن العام</label>
+                <label><input type="radio" name="q7" value="d"> رئاسة شؤون الضباط و الاقسام</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="b">
+            <div class="question-text">8. هل مسموح لك بتخطي المراجع؟</div>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> نعم</label>
+                <label><input type="radio" name="q8" value="b"> لا وقد احاسب عليها</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="a">
+            <div class="question-text">9. الكلام بالصف العسكري غير مسموح الا بأذن؟</div>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> صح</label>
+                <label><input type="radio" name="q9" value="b"> خطأ</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="a">
+            <div class="question-text">10. الخروج من الصف العسكري بدون أذن يعرضك الى:</div>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> محاسبة</label>
+                <label><input type="radio" name="q10" value="b"> فصل</label>
+                <label><input type="radio" name="q10" value="c"> لاشي</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="b">
+            <div class="question-text">11. هل الدفن مسموح براديو الدسكورد؟ (عدم سماع الآخرين)</div>
+            <div class="options">
+                <label><input type="radio" name="q11" value="a"> نعم</label>
+                <label><input type="radio" name="q11" value="b"> لا وقد احاسب عليها</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="a">
+            <div class="question-text">12. البنك مسموح فيه جميع الاسلحة عدا الشتقن والسنايبر؟</div>
+            <div class="options">
+                <label><input type="radio" name="q12" value="a"> صح</label>
+                <label><input type="radio" name="q12" value="b"> خطأ</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="b">
+            <div class="question-text">13. الميترو مسموح فيه جميع الاسلحة عدا الشتقن والسنايبر؟</div>
+            <div class="options">
+                <label><input type="radio" name="q13" value="a"> صح</label>
+                <label><input type="radio" name="q13" value="b"> خطأ</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="a">
+            <div class="question-text">14. ماهو السلاح المسموح في التقارير وسرقات البقالات والبيوت؟</div>
+            <div class="options">
+                <label><input type="radio" name="q14" value="a"> كومبات بيستول</label>
+                <label><input type="radio" name="q14" value="b"> جميع الاسلحة عدا الشتقن</label>
+                <label><input type="radio" name="q14" value="c"> الصاعق الكهربائي (التيزر)</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="a">
+            <div class="question-text">15. ما عقوبة العسكري الخائن؟</div>
+            <div class="options">
+                <label><input type="radio" name="q15" value="a"> فصل وبلاك ليست</label>
+                <label><input type="radio" name="q15" value="b"> إنذار وظيفي أول</label>
+                <label><input type="radio" name="q15" value="c"> لا شيء</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="a">
+            <div class="question-text">16. في حال جاك امر عسكري من رتبة اعلى منك وانت بكتيبة ومباشر مع قوات الطوارئ ماذا تفعل؟</div>
+            <div class="options">
+                <label><input type="radio" name="q16" value="a"> انفذ الأمر</label>
+                <label><input type="radio" name="q16" value="b"> لا انفذ الأمر</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="b">
+            <div class="question-text">17. ما هو القانون الاول للعسكريه؟</div>
+            <div class="options">
+                <label><input type="radio" name="q17" value="a"> التواجد في السناريوهات</label>
+                <label><input type="radio" name="q17" value="b"> احترام المواطنين و الرتب الأقل منك وعدم التسلط عليهم</label>
+                <label><input type="radio" name="q17" value="c"> عدم احترام المواطنين</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="b">
+            <div class="question-text">18. يجب تلبية جميع مطالب الخاطفين:</div>
+            <div class="options">
+                <label><input type="radio" name="q18" value="a"> التعجيزية</label>
+                <label><input type="radio" name="q18" value="b"> غير التعجيزية</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="a">
+            <div class="question-text">19. هل يمنع لبس القناع للعسكري دون مبرر عملياتي؟</div>
+            <div class="options">
+                <label><input type="radio" name="q19" value="a"> نعم، يمنع</label>
+                <label><input type="radio" name="q19" value="b"> لا، عادي</label>
+            </div>
+        </div>
+
+        <div class="question" data-correct="a">
+            <div class="question-text">20. هل يحق للعسكري طلب الهوية من أي شخص مشتبه به؟</div>
+            <div class="options">
+                <label><input type="radio" name="q20" value="a"> نعم، ضمن صلاحياته</label>
+                <label><input type="radio" name="q20" value="b"> لا، ليس له علاقة</label>
+            </div>
+        </div>
+
+        <button type="submit" id="submit-btn">إرسال النتيجة للتقييم</button>
+    </form>
+
+    <div id="results-container">
+        <h2 id="res-name"></h2>
+        <div id="status-label" class="result-status"></div>
+        <div id="final-score"></div>
+    </div>
+</div>
+
+<script>
+    const quizForm = document.getElementById('quiz-form');
+    const resultsContainer = document.getElementById('results-container');
+
+    quizForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('user-name').value;
+        const id = document.getElementById('user-id').value;
+
+        if(!name || !id) { alert("أدخل بياناتك العسكرية!"); return; }
+
+        let score = 0;
+        const questions = document.querySelectorAll('.question');
+        
+        questions.forEach((q) => {
+            const correctValue = q.getAttribute('data-correct');
+            const selected = q.querySelector('input:checked');
+            
+            if(selected && selected.value === correctValue) {
+                score++;
+                q.style.borderColor = "var(--success-color)";
+                q.style.boxShadow = "0 0 15px var(--success-color)";
+            } else {
+                q.style.borderColor = "var(--error-color)";
+                q.style.boxShadow = "0 0 15px var(--error-color)";
+            }
+        });
+
+        document.getElementById('res-name').textContent = `التقرير العسكري للقيادة: ${name} | ID: ${id}`;
+        // تم استخدام Orbitron للأرقام فقط لتعطي طابع تكنولوجي
+        document.getElementById('final-score').textContent = `المعدل النهائي: ${score} من 20`;
+        
+        const statusLabel = document.getElementById('status-label');
+
+        // معدل القبول من 12 فأكثر
+        if(score >= 12) {
+            statusLabel.textContent = "لقد تم قبولك";
+            statusLabel.className = "result-status status-pass";
+        } else {
+            statusLabel.textContent = "لقد تم رفضك بسبب المعدل";
+            statusLabel.className = "result-status status-fail";
+        }
+
+        resultsContainer.style.display = "block";
+        window.scrollTo({top: resultsContainer.offsetTop, behavior: 'smooth'});
+    });
+</script>
+
+</body>
+</html>
